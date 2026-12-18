@@ -98,28 +98,34 @@ const languages = [
               for details about a specific editor/IDE.
             </p>
           </div>
-          <ul
-            class="flex overflow-x-auto overflow-y-hidden border-bright-black text-center"
-            role="tablist"
-            aria-label="Code preview language"
-          >
-            {languages.map((lang, i) => <li
-              class="flex flex-1"
-              role="presentation"
+          <div class="relative">
+            <ul
+              class="flex overflow-x-auto overflow-y-hidden border-bright-black text-center"
+              role="tablist"
+              aria-label="Code preview language"
             >
-              <button
-                id={`tab-${lang.id}`}
-                class={`tab hover:cursor-pointer ${i === 0 ? "tab-active" : "tab-inactive"}`}
-                data-tab={lang.id}
-                role="tab"
-                aria-selected={i === 0 ? "true" : "false"}
-                aria-controls={`preview-${lang.id}`}
-                tabindex={i === 0 ? 0 : -1}
+              {languages.map((lang, i) => <li
+                class="flex flex-1"
+                role="presentation"
               >
-                {lang.name}
-              </button>
-            </li>)}
-          </ul>
+                <button
+                  id={`tab-${lang.id}`}
+                  class={`tab hover:cursor-pointer ${i === 0 ? "tab-active" : "tab-inactive"}`}
+                  data-tab={lang.id}
+                  role="tab"
+                  aria-selected={i === 0 ? "true" : "false"}
+                  aria-controls={`preview-${lang.id}`}
+                  tabindex={i === 0 ? 0 : -1}
+                >
+                  {lang.name}
+                </button>
+              </li>)}
+            </ul>
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute top-0 right-0 bottom-px w-8 bg-gradient-to-l from-black to-transparent sm:hidden"
+            ></div>
+          </div>
           <div
             class="overflow-x-auto border-x-1 border-b-1 border-bright-black"
           >

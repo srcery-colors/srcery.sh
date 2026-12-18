@@ -67,7 +67,7 @@
 }
 
 @utility tab {
-  @apply flex grow items-end justify-center border-bright-black px-4 pt-1;
+  @apply flex grow items-end justify-center border-bright-black px-3 pt-1 sm:px-4;
 }
 
 @utility tab-inactive {
