@@ -71,6 +71,7 @@ const themes = [
   },
   {
     name: "terminals",
+    summary: "Alacritty, Kitty, iTerm…",
     icon: bashsvg,
     url: "https://en.wikipedia.org/wiki/List_of_terminal_emulators",
     repo: "https://github.com/srcery-colors/srcery-terminal",
@@ -160,6 +161,7 @@ const themes = [
   },
   {
     name: "gui themes",
+    summary: "i3, Polybar, Rofi…",
     icon: guisvg,
     url: undefined,
     repo: "https://github.com/srcery-colors/srcery-gui",
@@ -180,6 +182,7 @@ const themes = [
   },
   {
     name: "shell themes",
+    summary: "Zellij, Mutt, Vifm…",
     icon: shellsvg,
     url: undefined,
     repo: "https://github.com/srcery-colors/srcery-shell",
@@ -255,6 +258,9 @@ const themes = [
               <h2 class="text-sm font-bold text-bright-yellow uppercase">
                 {theme.name}
               </h2>
+              {theme.summary ? (
+                <p class="text-center text-xs text-white">{theme.summary}</p>
+              ) : null}
               <div class="divider h-px w-full" />
               <a
                 href={theme.repo}
