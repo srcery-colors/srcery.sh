@@ -10,10 +10,7 @@ const { activePage, compact = Boolean(activePage) } = Astro.props;
 ---
 
 <header
-  class:list={[
-    "mb-8 w-full",
-    compact ? "max-w-[780px]" : "sm:max-w-[640px] sm:min-w-[640px]",
-  ]}
+  class:list={["mb-8 w-full", compact ? "max-w-[780px]" : "max-w-[640px]"]}
 >
   {
     compact ? (
