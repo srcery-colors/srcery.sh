@@ -65,11 +65,11 @@ const languages = [
 >
   <Octocat />
   <div class="flex grow justify-center p-4">
-    <main
-      class="flex max-w-[448px] min-w-0 flex-col items-center sm:max-w-[780px]"
+    <div
+      class="flex w-full max-w-[448px] min-w-0 flex-col items-center sm:max-w-[780px]"
     >
       <Header />
-      <section class="flex w-full flex-col gap-10">
+      <main id="main-content" class="flex w-full flex-col gap-10">
         <div class="text-justify">
           <p class="mb-4">
             Srcery is dark syntax highlighting color scheme with clearly defined
@@ -134,8 +134,8 @@ const languages = [
                 </pre>)}
           </div>
         </div>
-      </section>
-    </main>
+      </main>
+    </div>
   </div>
   <Footer />
 </BaseLayout>

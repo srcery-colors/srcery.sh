@@ -36,11 +36,11 @@ try {
 >
   <Octocat />
   <div class="flex grow justify-center p-4">
-    <main
-      class="flex max-w-[448px] min-w-0 flex-col items-center sm:max-w-[780px]"
+    <div
+      class="flex w-full max-w-[448px] min-w-0 flex-col items-center sm:max-w-[780px]"
     >
       <Header activePage="resources" />
-      <section class="flex w-full flex-col gap-10">
+      <main id="main-content" class="flex w-full flex-col gap-10">
         <div class="flex flex-col gap-4">
           <Headline title="Resources" />
           <p class="text-justify text-white">
@@ -226,8 +226,8 @@ try {
             </li>
           </ul>
         </div>
-      </section>
-    </main>
+      </main>
+    </div>
   </div>
   <Footer />
 </BaseLayout>
