@@ -265,6 +265,7 @@ const themes = [
               <a
                 href={theme.repo}
                 target="_blank"
+                rel="noopener noreferrer"
                 aria-label={`${theme.name} repository`}
                 class="relative w-full border border-transparent px-4 py-2.5 text-center text-[11px] tracking-[2px] text-white uppercase no-underline transition-[color,border-color,background-color] duration-200 hover:border-bright-black hover:bg-gray1 hover:text-bright-white sm:py-1.5"
               >
@@ -273,6 +274,7 @@ const themes = [
               <a
                 href={theme.download}
                 target="_blank"
+                rel="noopener noreferrer"
                 aria-label={theme.download.endsWith(".zip")
                   ? `Download ${theme.name} zip`
                   : `Install ${theme.name} from marketplace`}

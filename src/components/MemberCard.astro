@@ -12,7 +12,12 @@ interface Props {
 const { name, avatarUrl, url, member = false } = Astro.props;
 ---
 
-<a href={url} target="_blank" class="group flex w-full justify-center">
+<a
+  href={url}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="group flex w-full justify-center"
+>
   <Card>
     <div class="flex w-full min-w-0 flex-col items-center gap-6">
       <div
