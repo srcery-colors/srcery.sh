@@ -272,6 +272,21 @@ const themes = [
             </div>
           </Card>)}
         </div>
+        <div
+          id="no-results"
+          role="status"
+          aria-live="polite"
+          class="hidden py-8 text-center text-white"
+        >
+          <p class="mb-4">No themes found matching your search.</p>
+          <button
+            id="clear-search"
+            type="button"
+            class="border border-bright-black px-4 py-2 text-xs tracking-[2px] text-bright-white uppercase hover:cursor-pointer hover:border-white hover:bg-gray1"
+          >
+            Clear search
+          </button>
+        </div>
       </section>
     </main>
   </div>
@@ -292,13 +307,27 @@ const themes = [
 <script>
   const input = document.getElementById("theme-search") as HTMLInputElement;
   const cards = document.querySelectorAll<HTMLElement>(".card");
+  const noResults = document.getElementById("no-results");
+  const clearBtn = document.getElementById("clear-search");
 
-  input.addEventListener("input", () => {
-    const q = input.value.toLowerCase();
+  function filterThemes() {
+    const q = input.value.trim().toLowerCase();
+    let visible = 0;
     cards.forEach((card) => {
       const name = (card.dataset.name ?? "").toLowerCase();
       const keywords = (card.dataset.keywords ?? "").toLowerCase();
-      card.hidden = q !== "" && !name.includes(q) && !keywords.includes(q);
+      const hidden = q !== "" && !name.includes(q) && !keywords.includes(q);
+      card.hidden = hidden;
+      if (!hidden) visible++;
     });
+    noResults?.classList.toggle("hidden", visible > 0);
+  }
+
+  input.form?.addEventListener("submit", (e) => e.preventDefault());
+  input.addEventListener("input", filterThemes);
+  clearBtn?.addEventListener("click", () => {
+    input.value = "";
+    filterThemes();
+    input.focus();
   });
 </script>
