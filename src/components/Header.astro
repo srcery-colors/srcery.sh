@@ -12,39 +12,41 @@ const { activePage, compact = Boolean(activePage) } = Astro.props;
 <header
   class:list={["mb-8 w-full", compact ? "max-w-[780px]" : "max-w-[640px]"]}
 >
-  {
-    compact ? (
-      <a
-        href="/"
-        class="mb-4 flex items-center justify-center gap-4 border-b border-gray2 pb-4"
+  {compact ? (
+    <a
+      href="/"
+      class="mb-4 flex items-center justify-center gap-4 border-b border-gray2 pb-4"
+    >
+      <Glyph class="h-14 w-14 shrink-0" />
+      <h1 class="text-4xl uppercase">Srcery</h1>
+    </a>
+  ) : (
+    <a
+      href="/"
+      class="mb-2 flex flex-col items-center pt-2 sm:min-h-[546px] sm:pt-0"
+    >
+      <div
+        class="flex min-h-auto justify-center rounded-full border-2 border-bright-black bg-center bg-no-repeat p-5 sm:min-h-[546px] sm:min-w-full sm:rounded-none sm:border-0 sm:bg-triangle sm:pt-[29%]"
       >
-        <Glyph class="h-14 w-14 shrink-0" />
-        <h1 class="text-4xl uppercase">Srcery</h1>
-      </a>
-    ) : (
-      <a
-        href="/"
-        class="mb-2 flex flex-col items-center pt-2 sm:min-h-[546px] sm:pt-0"
-      >
-        <div class="flex min-h-auto justify-center rounded-full border-2 border-bright-black bg-center bg-no-repeat p-5 sm:min-h-[546px] sm:min-w-full sm:rounded-none sm:border-0 sm:bg-triangle sm:pt-[29%]">
-          <Glyph class="h-[150px] w-[150px] tiny:h-[190px] tiny:w-[190px] sm:h-[234px] sm:w-[234px]" />
+        <Glyph
+          class="h-[150px] w-[150px] tiny:h-[190px] tiny:w-[190px] sm:h-[234px] sm:w-[234px]"
+        />
+      </div>
+      <div class="mt-4 flex items-center sm:mt-[-18%]">
+        <div class="mr-2 flex">
+          <div class="dot bg-gray2" />
+          <div class="dot bg-gray3" />
+          <div class="dot bg-gray4" />
         </div>
-        <div class="mt-4 flex items-center sm:mt-[-18%]">
-          <div class="mr-2 flex">
-            <div class="dot bg-gray2" />
-            <div class="dot bg-gray3" />
-            <div class="dot bg-gray4" />
-          </div>
-          <h1 class="text-6xl uppercase">Srcery</h1>
-          <div class="ml-2 flex">
-            <div class="dot bg-gray4" />
-            <div class="dot bg-gray3" />
-            <div class="dot bg-gray2" />
-          </div>
+        <h1 class="text-6xl uppercase">Srcery</h1>
+        <div class="ml-2 flex">
+          <div class="dot bg-gray4" />
+          <div class="dot bg-gray3" />
+          <div class="dot bg-gray2" />
         </div>
-      </a>
-    )
-  }
+      </div>
+    </a>
+  )}
   <nav class="flex justify-around sm:max-w-full sm:justify-between">
     <a
       href="/themes/"

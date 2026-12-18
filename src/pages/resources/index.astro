@@ -11,7 +11,8 @@ import Octocat from "../../components/Octocat.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 const npmInstallCode = "npm i @srcery-colors/srcery-palette";
-const gitCloneCode = "git clone https://github.com/srcery-colors/srcery-palette";
+const gitCloneCode =
+  "git clone https://github.com/srcery-colors/srcery-palette";
 const jqCode = "jq < palette.json '.red.hex'";
 
 const jsImportCode = `import palette from "@srcery-colors/srcery-palette";
@@ -87,7 +88,11 @@ try {
               href="https://github.com/srcery-colors/srcery-palette"
             >
               <span class="flex items-center">
-                <Github aria-hidden="true" class="mr-2 group-hover:text-blue" width="16px" />
+                <Github
+                  aria-hidden="true"
+                  class="mr-2 group-hover:text-blue"
+                  width="16px"
+                />
                 <span class="text-bright-white">palette repository</span>
               </span>
             </a>
@@ -108,12 +113,37 @@ try {
             contains the up-to-date palette used in the Srcery ports. To get
             started install the package using npm or git:
           </p>
-          <p class="text-white">
-            Click any swatch to copy its hex value.
-          </p>
+          <p class="text-white">Click any swatch to copy its hex value.</p>
           <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {baseColors.map((color) => (
-              <button
+            {baseColors.map((color) => <button
+              type="button"
+              data-copy={color.hex}
+              aria-label={`Copy ${color.name} ${color.hex}`}
+              class="flex items-center gap-2 border border-gray3 bg-gray1 p-2 text-left transition-colors hover:cursor-pointer hover:border-bright-black"
+            >
+              <span
+                aria-hidden="true"
+                class="h-6 w-6 shrink-0 border border-gray4"
+                style={`background-color: ${color.hex}`}
+              />
+              <span class="min-w-0 text-xs">
+                <span class="block truncate text-bright-white capitalize">
+                  {color.name}
+                </span>
+                <span class="block text-white" data-copy-label>
+                  {color.hex}
+                </span>
+              </span>
+            </button>)}
+          </div>
+          <details class="text-white">
+            <summary
+              class="cursor-pointer py-1 text-xs tracking-[2px] text-white uppercase hover:text-bright-white"
+            >
+              Secondary &amp; gray shades ({extraColors.length})
+            </summary>
+            <div class="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {extraColors.map((color) => <button
                 type="button"
                 data-copy={color.hex}
                 aria-label={`Copy ${color.name} ${color.hex}`}
@@ -132,36 +162,7 @@ try {
                     {color.hex}
                   </span>
                 </span>
-              </button>
-            ))}
-          </div>
-          <details class="text-white">
-            <summary class="cursor-pointer py-1 text-xs tracking-[2px] text-white uppercase hover:text-bright-white">
-              Secondary &amp; gray shades ({extraColors.length})
-            </summary>
-            <div class="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {extraColors.map((color) => (
-                <button
-                  type="button"
-                  data-copy={color.hex}
-                  aria-label={`Copy ${color.name} ${color.hex}`}
-                  class="flex items-center gap-2 border border-gray3 bg-gray1 p-2 text-left transition-colors hover:cursor-pointer hover:border-bright-black"
-                >
-                  <span
-                    aria-hidden="true"
-                    class="h-6 w-6 shrink-0 border border-gray4"
-                    style={`background-color: ${color.hex}`}
-                  />
-                  <span class="min-w-0 text-xs">
-                    <span class="block truncate text-bright-white capitalize">
-                      {color.name}
-                    </span>
-                    <span class="block text-white" data-copy-label>
-                      {color.hex}
-                    </span>
-                  </span>
-                </button>
-              ))}
+              </button>)}
             </div>
           </details>
           <div class="flex flex-col gap-2">
@@ -310,12 +311,16 @@ try {
             <li class="mb-2">
               <a
                 target="_blank"
-              rel="noopener noreferrer"
+                rel="noopener noreferrer"
                 class="group inline-block link"
                 href="https://github.com/srcery-colors/srcery-assets"
               >
                 <span class="flex items-center">
-                  <Github aria-hidden="true" class="mr-2 group-hover:text-blue" width="16px" />
+                  <Github
+                    aria-hidden="true"
+                    class="mr-2 group-hover:text-blue"
+                    width="16px"
+                  />
                   <span class="text-bright-white">GitHub repository</span>
                 </span>
               </a>
@@ -323,7 +328,7 @@ try {
             <li class="mb-2">
               <a
                 target="_blank"
-              rel="noopener noreferrer"
+                rel="noopener noreferrer"
                 class="group inline-block link"
                 href="https://creativecommons.org/licenses/by/4.0/"
               >
@@ -345,12 +350,16 @@ try {
             <li class="">
               <a
                 target="_blank"
-              rel="noopener noreferrer"
+                rel="noopener noreferrer"
                 class="group inline-block link"
                 href="https://github.com/srcery-colors/srcery.sh"
               >
                 <span class="flex items-center">
-                  <Github aria-hidden="true" class="mr-2 group-hover:text-blue" width="16px" />
+                  <Github
+                    aria-hidden="true"
+                    class="mr-2 group-hover:text-blue"
+                    width="16px"
+                  />
                   <span class="text-bright-white">Website source code</span>
                 </span>
               </a>
