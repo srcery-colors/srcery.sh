@@ -1,6 +1,7 @@
 ---
 import Github from "@fortawesome/fontawesome-free/svgs/brands/github.svg";
 import Npm from "@fortawesome/fontawesome-free/svgs/brands/npm.svg";
+import palette from "@srcery-colors/srcery-palette/palette.json";
 import Cc from "simple-icons/icons/creativecommons.svg";
 import Code from "../../components/Code.astro";
 import Footer from "../../components/Footer.astro";
@@ -16,6 +17,14 @@ console.log(palette.red.hex);
 const cssImportCode = `@import "@srcery-colors/srcery-palette";
 background: var(--srcery-palette-black);
 `;
+
+const paletteEntries = Object.entries(palette).map(([key, value]) => ({
+  name: key.replace(/_/g, " "),
+  hex: value.hex,
+  base: value.termcol !== null,
+}));
+const baseColors = paletteEntries.filter((c) => c.base);
+const extraColors = paletteEntries.filter((c) => !c.base);
 
 let version: string | null = null;
 try {
@@ -96,6 +105,62 @@ try {
             contains the up-to-date palette used in the Srcery ports. To get
             started install the package using npm or git:
           </p>
+          <p class="text-white">
+            Click any swatch to copy its hex value.
+          </p>
+          <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {baseColors.map((color) => (
+              <button
+                type="button"
+                data-copy={color.hex}
+                aria-label={`Copy ${color.name} ${color.hex}`}
+                class="flex items-center gap-2 border border-gray3 bg-gray1 p-2 text-left transition-colors hover:cursor-pointer hover:border-bright-black"
+              >
+                <span
+                  aria-hidden="true"
+                  class="h-6 w-6 shrink-0 border border-gray4"
+                  style={`background-color: ${color.hex}`}
+                />
+                <span class="min-w-0 text-xs">
+                  <span class="block truncate text-bright-white capitalize">
+                    {color.name}
+                  </span>
+                  <span class="block text-white" data-copy-label>
+                    {color.hex}
+                  </span>
+                </span>
+              </button>
+            ))}
+          </div>
+          <details class="text-white">
+            <summary class="cursor-pointer py-1 text-xs tracking-[2px] text-white uppercase hover:text-bright-white">
+              Secondary &amp; gray shades ({extraColors.length})
+            </summary>
+            <div class="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {extraColors.map((color) => (
+                <button
+                  type="button"
+                  data-copy={color.hex}
+                  aria-label={`Copy ${color.name} ${color.hex}`}
+                  class="flex items-center gap-2 border border-gray3 bg-gray1 p-2 text-left transition-colors hover:cursor-pointer hover:border-bright-black"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="h-6 w-6 shrink-0 border border-gray4"
+                    style={`background-color: ${color.hex}`}
+                  />
+                  <span class="min-w-0 text-xs">
+                    <span class="block truncate text-bright-white capitalize">
+                      {color.name}
+                    </span>
+                    <span class="block text-white" data-copy-label>
+                      {color.hex}
+                    </span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </details>
           <div class="flex flex-col gap-2">
             <div class="overflow-x-auto bg-gray1 p-2">
               <Code
@@ -241,3 +306,23 @@ try {
   </div>
   <Footer />
 </BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const value = btn.dataset.copy;
+      if (!value) return;
+      try {
+        await navigator.clipboard.writeText(value);
+        const label = btn.querySelector<HTMLElement>("[data-copy-label]");
+        if (label) {
+          const orig = label.textContent;
+          label.textContent = "Copied!";
+          setTimeout(() => {
+            label.textContent = orig;
+          }, 1200);
+        }
+      } catch {}
+    });
+  });
+</script>
