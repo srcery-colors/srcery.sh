@@ -10,13 +10,15 @@ import Headline from "../../components/Headline.astro";
 import Octocat from "../../components/Octocat.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
+const npmInstallCode = "npm i @srcery-colors/srcery-palette";
+const gitCloneCode = "git clone https://github.com/srcery-colors/srcery-palette";
+const jqCode = "jq < palette.json '.red.hex'";
+
 const jsImportCode = `import palette from "@srcery-colors/srcery-palette";
-console.log(palette.red.hex);
-`;
+console.log(palette.red.hex);`;
 
 const cssImportCode = `@import "@srcery-colors/srcery-palette";
-background: var(--srcery-palette-black);
-`;
+background: var(--srcery-palette-black);`;
 
 const paletteEntries = Object.entries(palette).map(([key, value]) => ({
   name: key.replace(/_/g, " "),
@@ -162,18 +164,34 @@ try {
             </div>
           </details>
           <div class="flex flex-col gap-2">
-            <div class="overflow-x-auto bg-gray1 p-2">
-              <Code
+            <div class="flex items-center justify-between gap-2 bg-gray1 p-2">
+              <pre class="min-w-0 flex-1 overflow-x-auto"><Code
                 language="bash"
-                code="npm i @srcery-colors/srcery-palette"
-              />
+                code={npmInstallCode}
+              /></pre>
+              <button
+                type="button"
+                data-copy={npmInstallCode}
+                aria-label="Copy npm install command"
+                class="shrink-0 border border-gray3 px-2 py-1 text-xs text-white uppercase hover:cursor-pointer hover:border-bright-black hover:text-bright-white"
+              >
+                <span data-copy-label>Copy</span>
+              </button>
             </div>
 
-            <div class="overflow-x-auto bg-gray1 p-2">
-              <Code
+            <div class="flex items-center justify-between gap-2 bg-gray1 p-2">
+              <pre class="min-w-0 flex-1 overflow-x-auto"><Code
                 language="bash"
-                code="git clone https://github.com/srcery-colors/srcery-palette"
-              />
+                code={gitCloneCode}
+              /></pre>
+              <button
+                type="button"
+                data-copy={gitCloneCode}
+                aria-label="Copy git clone command"
+                class="shrink-0 border border-gray3 px-2 py-1 text-xs text-white uppercase hover:cursor-pointer hover:border-bright-black hover:text-bright-white"
+              >
+                <span data-copy-label>Copy</span>
+              </button>
             </div>
           </div>
         </div>
@@ -185,8 +203,19 @@ try {
             <code class="inline-code">json</code> palette in
             <code class="inline-code">bash</code>:
           </p>
-          <div class="overflow-x-auto bg-gray1 p-2">
-            <Code language="bash" code="jq < palette.json '.red.hex'" />
+          <div class="flex items-center justify-between gap-2 bg-gray1 p-2">
+            <pre class="min-w-0 flex-1 overflow-x-auto"><Code
+              language="bash"
+              code={jqCode}
+            /></pre>
+            <button
+              type="button"
+              data-copy={jqCode}
+              aria-label="Copy jq command"
+              class="shrink-0 border border-gray3 px-2 py-1 text-xs text-white uppercase hover:cursor-pointer hover:border-bright-black hover:text-bright-white"
+            >
+              <span data-copy-label>Copy</span>
+            </button>
           </div>
           <p class="text-white">
             Or if you use the npm package, it exports
@@ -194,8 +223,19 @@ try {
             in javascript like this:
           </p>
 
-          <div class="overflow-x-auto bg-gray1 p-2">
-            <Code language="js" code={jsImportCode} />
+          <div class="flex items-start justify-between gap-2 bg-gray1 p-2">
+            <pre class="min-w-0 flex-1 overflow-x-auto"><Code
+              language="js"
+              code={jsImportCode}
+            /></pre>
+            <button
+              type="button"
+              data-copy={jsImportCode}
+              aria-label="Copy JavaScript example"
+              class="shrink-0 border border-gray3 px-2 py-1 text-xs text-white uppercase hover:cursor-pointer hover:border-bright-black hover:text-bright-white"
+            >
+              <span data-copy-label>Copy</span>
+            </button>
           </div>
 
           <p class="text-white">
@@ -203,8 +243,19 @@ try {
             CSS files.
           </p>
 
-          <div class="overflow-x-auto bg-gray1 p-2">
-            <Code language="css" code={cssImportCode} />
+          <div class="flex items-start justify-between gap-2 bg-gray1 p-2">
+            <pre class="min-w-0 flex-1 overflow-x-auto"><Code
+              language="css"
+              code={cssImportCode}
+            /></pre>
+            <button
+              type="button"
+              data-copy={cssImportCode}
+              aria-label="Copy CSS example"
+              class="shrink-0 border border-gray3 px-2 py-1 text-xs text-white uppercase hover:cursor-pointer hover:border-bright-black hover:text-bright-white"
+            >
+              <span data-copy-label>Copy</span>
+            </button>
           </div>
         </div>
 
