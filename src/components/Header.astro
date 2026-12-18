@@ -35,27 +35,21 @@ const { activePage } = Astro.props;
     </div>
   </a>
   <nav class="flex justify-around sm:max-w-full sm:justify-between">
-    <span class="text-left">
-      <a
-        href="/themes/"
-        class:list={["link uppercase", { sel: activePage === "themes" }]}
-        >themes</a
+    <a href="/themes/" class="inline-block py-2.5 text-left sm:py-1">
+      <span class:list={["link uppercase", { sel: activePage === "themes" }]}
+        >themes</span
       >
-    </span>
-    <span class="text-center">
-      <a
-        href="/resources/"
-        class:list={["link uppercase", { sel: activePage === "resources" }]}
-        >resources</a
+    </a>
+    <a href="/resources/" class="inline-block py-2.5 text-center sm:py-1">
+      <span class:list={["link uppercase", { sel: activePage === "resources" }]}
+        >resources</span
       >
-    </span>
-    <span class="text-right">
-      <a
-        href="/community/"
-        class:list={["link uppercase", { sel: activePage === "community" }]}
-        >community</a
+    </a>
+    <a href="/community/" class="inline-block py-2.5 text-right sm:py-1">
+      <span class:list={["link uppercase", { sel: activePage === "community" }]}
+        >community</span
       >
-    </span>
+    </a>
   </nav>
 </header>
 
