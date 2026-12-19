@@ -131,8 +131,12 @@ const contributors = github.contributors.toSorted(
     .then((r) => r.json())
     .then((data) => {
       const el = document.getElementById("discord-online");
-      if (el && data.presence_count != null) {
-        el.innerHTML = `<span class="text-green-400">&#9679;</span> ${data.presence_count} online`;
+      if (el && typeof data.presence_count === "number") {
+        const dot = document.createElement("span");
+        dot.className = "text-green-400";
+        dot.setAttribute("aria-hidden", "true");
+        dot.textContent = "●";
+        el.replaceChildren(dot, ` ${data.presence_count} online`);
       }
     })
     .catch(() => {});
