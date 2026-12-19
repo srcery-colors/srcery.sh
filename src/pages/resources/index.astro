@@ -381,11 +381,14 @@ try {
         await navigator.clipboard.writeText(value);
         const label = btn.querySelector<HTMLElement>("[data-copy-label]");
         if (label) {
-          const orig = label.textContent;
+          label.dataset.orig ??= label.textContent ?? "";
+          clearTimeout(Number(label.dataset.timer));
           label.textContent = "Copied!";
-          setTimeout(() => {
-            label.textContent = orig;
-          }, 1200);
+          label.dataset.timer = String(
+            setTimeout(() => {
+              label.textContent = label.dataset.orig ?? "";
+            }, 1200),
+          );
         }
       } catch {}
     });
