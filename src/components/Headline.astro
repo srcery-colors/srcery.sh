@@ -16,22 +16,26 @@ const {
 } = Astro.props;
 
 const anchorId = id ?? title.toLowerCase().replace(/\s+/g, "-");
+const Heading = subtitle ? "h3" : "h2";
 ---
 
 <div class="flex flex-wrap items-center gap-2" id={anchorId}>
-  <a
-    href={`#${anchorId}`}
-    class="group flex items-center gap-2 font-bold uppercase no-underline"
-  >
-    <span
-      class:list={[
-        "-ml-4 text-white opacity-0 transition-opacity group-hover:opacity-100",
-        text_size,
-      ]}
-      >#</span
+  <Heading>
+    <a
+      href={`#${anchorId}`}
+      class="group flex items-center gap-2 font-bold uppercase no-underline"
     >
-    <span class:list={[text_size, color]}>{title}</span>
-  </a>
+      <span
+        aria-hidden="true"
+        class:list={[
+          "-ml-4 text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100",
+          text_size,
+        ]}
+        >#</span
+      >
+      <span class:list={[text_size, color]}>{title}</span>
+    </a>
+  </Heading>
   {!subtitle ? <div class="section-line h-[1px] flex-1" /> : null}
   <slot />
 </div>

@@ -22,11 +22,11 @@ const contributors = github.contributors.toSorted(
 >
   <Octocat />
   <div class="flex grow justify-center p-4">
-    <main
-      class="flex max-w-[448px] min-w-0 flex-col items-center sm:max-w-[780px]"
+    <div
+      class="flex w-full max-w-[448px] min-w-0 flex-col items-center sm:max-w-[780px]"
     >
       <Header activePage="community" />
-      <section class="flex w-full flex-col gap-10">
+      <main id="main-content" class="flex w-full flex-col gap-10">
         <div class="flex flex-col gap-4">
           <Headline title="Discord">
             <span
@@ -34,14 +34,18 @@ const contributors = github.contributors.toSorted(
               class="flex items-center gap-1 text-xs tracking-[2px] text-white"
             ></span>
           </Headline>
-          <p class="text-justify text-white">
+          <p class="text-white">
             We run a Discord server for those interested. You're welcome to join
             us there if you have any burning questions or just wanna say hi.
           </p>
           <div>
             <Button url="https://discord.gg/G6vBMmZ">
               <div class="flex">
-                <Discord class="mr-4 fill-white" width="16px" />
+                <Discord
+                  aria-hidden="true"
+                  class="mr-4 fill-white"
+                  width="16px"
+                />
                 Go to Discord
               </div>
             </Button>
@@ -50,7 +54,7 @@ const contributors = github.contributors.toSorted(
 
         <div class="flex flex-col gap-4">
           <Headline title="Merchandise" />
-          <p class="text-justify text-white">
+          <p class="text-white">
             Get our merchandise featuring the Srcery color scheme! We're not
             making any profit from the sales, so you are instead showing your
             support by wearing and using the merch. Thank you for helping us
@@ -59,7 +63,11 @@ const contributors = github.contributors.toSorted(
           <div class="">
             <Button url="https://srcery-colors.creator-spring.com">
               <div class="flex">
-                <Spring class="mr-4 fill-white" width="16px" />
+                <Spring
+                  aria-hidden="true"
+                  class="mr-4 fill-white"
+                  width="16px"
+                />
                 Go to the store
               </div>
             </Button>
@@ -67,10 +75,10 @@ const contributors = github.contributors.toSorted(
         </div>
         <div class="flex flex-col gap-4">
           <Headline title="Community" />
-          <p class="text-justify text-white">
-            Srcery is, by and large, a community effort. There's been numerous
-            contributions and themes created by industrious maintainers and
-            contributors, so thanks to everyone listed below.
+          <p class="text-white">
+            Srcery is, by and large, a community effort. There have been
+            numerous contributions and themes created by industrious maintainers
+            and contributors, so thanks to everyone listed below.
           </p>
         </div>
 
@@ -81,7 +89,7 @@ const contributors = github.contributors.toSorted(
             >
           </Headline>
           <div
-            class="grid grid-cols-1 justify-items-center gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+            class="grid grid-cols-2 justify-items-center gap-4 sm:grid-cols-3 md:grid-cols-4"
           >
             {members.map((user) => (
               <MemberCard
@@ -100,7 +108,7 @@ const contributors = github.contributors.toSorted(
             >
           </Headline>
           <div
-            class="grid grid-cols-1 justify-items-center gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+            class="grid grid-cols-2 justify-items-center gap-4 sm:grid-cols-3 md:grid-cols-4"
           >
             {contributors.map((user) => (
               <MemberCard
@@ -111,8 +119,8 @@ const contributors = github.contributors.toSorted(
             ))}
           </div>
         </div>
-      </section>
-    </main>
+      </main>
+    </div>
   </div>
   <Footer />
 </BaseLayout>

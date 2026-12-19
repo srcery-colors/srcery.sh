@@ -22,6 +22,12 @@ const { title, description } = Astro.props;
   <body
     class="flex min-h-screen w-full flex-col bg-black font-iosevka text-bright-white"
   >
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:border focus:border-bright-white focus:bg-black focus:px-4 focus:py-2 focus:text-bright-white"
+    >
+      Skip to main content
+    </a>
     <slot />
   </body>
 </html>

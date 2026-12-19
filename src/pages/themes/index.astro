@@ -71,6 +71,7 @@ const themes = [
   },
   {
     name: "terminals",
+    summary: "Alacritty, Kitty, iTerm…",
     icon: bashsvg,
     url: "https://en.wikipedia.org/wiki/List_of_terminal_emulators",
     repo: "https://github.com/srcery-colors/srcery-terminal",
@@ -160,6 +161,7 @@ const themes = [
   },
   {
     name: "gui themes",
+    summary: "i3, Polybar, Rofi…",
     icon: guisvg,
     url: undefined,
     repo: "https://github.com/srcery-colors/srcery-gui",
@@ -180,6 +182,7 @@ const themes = [
   },
   {
     name: "shell themes",
+    summary: "Zellij, Mutt, Vifm…",
     icon: shellsvg,
     url: undefined,
     repo: "https://github.com/srcery-colors/srcery-shell",
@@ -197,11 +200,11 @@ const themes = [
 >
   <Octocat />
   <div class="flex grow justify-center p-4">
-    <main
+    <div
       class="flex w-full max-w-[448px] min-w-0 flex-col items-center sm:max-w-[780px]"
     >
       <Header activePage="themes" />
-      <section class="flex w-full flex-col">
+      <main id="main-content" class="flex w-full flex-col">
         <form class="flex justify-center">
           <div class="relative mb-8 w-full max-w-sm sm:max-w-full">
             <div
@@ -227,8 +230,8 @@ const themes = [
             <input
               id="theme-search"
               type="search"
-              class="block w-full border-1 border-bright-black bg-black p-4 pl-10 text-sm text-bright-white placeholder-bright-black focus:border-bright-white focus:outline-hidden"
-              placeholder="Search for a theme, configuration, or application..."
+              class="block w-full border-1 border-bright-black bg-black p-4 pl-10 text-base text-bright-white placeholder-bright-black focus:border-bright-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bright-white"
+              placeholder="Search themes, configs, or apps..."
             />
           </div>
         </form>
@@ -241,39 +244,66 @@ const themes = [
           >
             {theme.new ? (
               <span
-                class="absolute top-2.5 right-2.5 -translate-y-1 bg-bright-black px-1.5 py-0.5 text-[9px] text-[#1e1e1e] uppercase transition-all duration-300"
+                class="absolute top-2.5 right-2.5 -translate-y-1 bg-yellow px-1.5 py-0.5 text-[11px] font-bold text-black uppercase transition-all duration-300"
               >
                 New
               </span>
             ) : null}
             <div class="flex w-full flex-col items-center gap-3">
               <div
+                aria-hidden="true"
                 class="theme-icon flex h-18 w-18 justify-center svg [&>svg]:max-h-full [&>svg]:max-w-full"
                 set:html={theme.icon}
               />
-              <span class="text-sm font-bold text-bright-yellow uppercase">
+              <h2 class="text-sm font-bold text-bright-yellow uppercase">
                 {theme.name}
-              </span>
+              </h2>
+              {theme.summary ? (
+                <p class="text-center text-xs text-white">{theme.summary}</p>
+              ) : null}
               <div class="divider h-px w-full" />
               <a
                 href={theme.repo}
                 target="_blank"
-                class="relative w-full border border-transparent px-4 py-1.5 text-center text-[11px] tracking-[2px] text-white uppercase no-underline transition-[color,border-color,background-color] duration-200 hover:border-bright-black hover:bg-gray1 hover:text-bright-white"
+                rel="noopener noreferrer"
+                aria-label={`${theme.name} repository`}
+                class="relative w-full border border-transparent px-4 py-2.5 text-center text-[11px] tracking-[2px] text-white uppercase no-underline transition-[color,border-color,background-color] duration-200 hover:border-bright-black hover:bg-gray1 hover:text-bright-white sm:py-1.5"
               >
                 repository
               </a>
               <a
                 href={theme.download}
                 target="_blank"
-                class="relative w-full border border-transparent px-4 py-1.5 text-center text-[11px] tracking-[2px] text-white uppercase no-underline transition-[color,border-color,background-color] duration-200 hover:border-bright-black hover:bg-gray1 hover:text-bright-white"
+                rel="noopener noreferrer"
+                aria-label={
+                  theme.download.endsWith(".zip")
+                    ? `Download ${theme.name} zip`
+                    : `Install ${theme.name} from marketplace`
+                }
+                class="relative w-full border border-transparent px-4 py-2.5 text-center text-[11px] tracking-[2px] text-white uppercase no-underline transition-[color,border-color,background-color] duration-200 hover:border-bright-black hover:bg-gray1 hover:text-bright-white sm:py-1.5"
               >
-                download
+                {theme.download.endsWith(".zip") ? "download" : "install"}
               </a>
             </div>
           </Card>)}
         </div>
-      </section>
-    </main>
+        <div
+          id="no-results"
+          role="status"
+          aria-live="polite"
+          class="hidden py-8 text-center text-white"
+        >
+          <p class="mb-4">No themes found matching your search.</p>
+          <button
+            id="clear-search"
+            type="button"
+            class="border border-bright-black px-4 py-2 text-xs tracking-[2px] text-bright-white uppercase hover:cursor-pointer hover:border-white hover:bg-gray1"
+          >
+            Clear search
+          </button>
+        </div>
+      </main>
+    </div>
   </div>
   <Footer />
 </BaseLayout>
@@ -292,13 +322,27 @@ const themes = [
 <script>
   const input = document.getElementById("theme-search") as HTMLInputElement;
   const cards = document.querySelectorAll<HTMLElement>(".card");
+  const noResults = document.getElementById("no-results");
+  const clearBtn = document.getElementById("clear-search");
 
-  input.addEventListener("input", () => {
-    const q = input.value.toLowerCase();
+  function filterThemes() {
+    const q = input.value.trim().toLowerCase();
+    let visible = 0;
     cards.forEach((card) => {
       const name = (card.dataset.name ?? "").toLowerCase();
       const keywords = (card.dataset.keywords ?? "").toLowerCase();
-      card.hidden = q !== "" && !name.includes(q) && !keywords.includes(q);
+      const hidden = q !== "" && !name.includes(q) && !keywords.includes(q);
+      card.hidden = hidden;
+      if (!hidden) visible++;
     });
+    noResults?.classList.toggle("hidden", visible > 0);
+  }
+
+  input.form?.addEventListener("submit", (e) => e.preventDefault());
+  input.addEventListener("input", filterThemes);
+  clearBtn?.addEventListener("click", () => {
+    input.value = "";
+    filterThemes();
+    input.focus();
   });
 </script>

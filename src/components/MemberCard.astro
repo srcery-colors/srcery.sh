@@ -12,9 +12,14 @@ interface Props {
 const { name, avatarUrl, url, member = false } = Astro.props;
 ---
 
-<a href={url} target="_blank" class="group flex w-full justify-center">
+<a
+  href={url}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="group flex w-full justify-center"
+>
   <Card>
-    <div class="flex flex-col items-center gap-6">
+    <div class="flex w-full min-w-0 flex-col items-center gap-6">
       <div
         class="ease relative h-18 w-18 transition-transform duration-300 group-hover:scale-[1.06]"
       >
@@ -31,11 +36,11 @@ const { name, avatarUrl, url, member = false } = Astro.props;
           height="100"
           class="block h-18 w-18 rounded-full bg-black object-cover"
           src={avatarUrl}
-          alt={name}
+          alt=""
         />
       </div>
       <div
-        class="ease text-center text-sm tracking-[2px] break-words text-white transition-[letter-spacing] duration-300 group-hover:tracking-[3px] group-hover:text-bright-white"
+        class="ease w-full text-center text-xs tracking-[1px] break-all text-white transition-[letter-spacing] duration-300 group-hover:tracking-[2px] group-hover:text-bright-white sm:text-sm sm:tracking-[2px] sm:break-words sm:group-hover:tracking-[3px]"
       >
         {name}
       </div>
