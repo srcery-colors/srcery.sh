@@ -131,7 +131,7 @@ const languages = [
           >
             {languages.map((lang, i) => <pre
               id={`preview-${lang.id}`}
-              class={`flex p-4${i !== 0 ? " hidden" : ""}`}
+              class={`flex bg-black p-4 text-bright-white forced-color-adjust-none${i !== 0 ? " hidden" : ""}`}
               role="tabpanel"
               tabindex="0"
               aria-labelledby={`tab-${lang.id}`}
