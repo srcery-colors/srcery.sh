@@ -13,10 +13,7 @@ const { activePage, compact = Boolean(activePage) } = Astro.props;
   class:list={["mb-8 w-full", compact ? "max-w-[780px]" : "max-w-[640px]"]}
 >
   {compact ? (
-    <a
-      href="/"
-      class="mb-4 flex items-center gap-4 border-b border-gray2 pb-4"
-    >
+    <a href="/" class="mb-4 flex items-center gap-4 border-b border-gray2 pb-4">
       <Glyph class="h-14 w-14 shrink-0" />
       <h1 class="text-4xl uppercase">Srcery</h1>
     </a>
@@ -83,13 +80,13 @@ const { activePage, compact = Boolean(activePage) } = Astro.props;
   </nav>
 </header>
 
-<script is:inline>
+<script is:inline define:vars={{ compact }}>
   const svg = document.getElementById("glyph");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function applyMotionPreference() {
     if (!svg) return;
-    if (reducedMotion.matches) {
+    if (compact || reducedMotion.matches) {
       svg.setCurrentTime(0); // rest pose: gems start at >0s, blink at 5s
       svg.pauseAnimations();
     } else {
@@ -98,5 +95,7 @@ const { activePage, compact = Boolean(activePage) } = Astro.props;
   }
 
   applyMotionPreference();
-  reducedMotion.addEventListener("change", applyMotionPreference);
+  if (!compact) {
+    reducedMotion.addEventListener("change", applyMotionPreference);
+  }
 </script>
