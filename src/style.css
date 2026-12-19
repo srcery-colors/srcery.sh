@@ -3,8 +3,8 @@
 
 @theme {
   --font-iosevka:
-    Iosevka Custom Web, ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    Iosevka Custom Web, ui-monospace, monospace, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 
   --color-black: var(--srcery-palette-black);
   --color-red: var(--srcery-palette-red);
@@ -51,6 +51,10 @@
 @layer base {
   :root {
     color-scheme: dark;
+  }
+
+  body {
+    font-size-adjust: from-font;
   }
 
   *,

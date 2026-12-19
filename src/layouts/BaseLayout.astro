@@ -1,4 +1,5 @@
 ---
+import iosevkaRegular from "../fonts/iosevka-custom-regular.woff2?url";
 import "../style.css";
 
 interface Props {
@@ -15,6 +16,13 @@ const { title, description } = Astro.props;
     <meta charset="utf-8" />
     <meta name="color-scheme" content="dark" />
     <meta name="viewport" content="width=device-width" />
+    <link
+      rel="preload"
+      href={iosevkaRegular}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/logo.png" />
     <meta name="description" content={description} />
