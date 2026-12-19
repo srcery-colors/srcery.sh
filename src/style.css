@@ -22,9 +22,9 @@
   --color-bright-magenta: var(--srcery-palette-bright-magenta);
   --color-bright-cyan: var(--srcery-palette-bright-cyan);
   --color-bright-white: var(--srcery-palette-bright-white);
-  --color-orange: var(--srcery-palette-secondary-orange);
-  --color-bright-orange: var(--srcery-palette-secondary-bright-orange);
-  --color-teal: var(--srcery-palette-secondary-teal);
+  --color-orange: var(--srcery-palette-orange);
+  --color-bright-orange: var(--srcery-palette-bright-orange);
+  --color-teal: var(--srcery-palette-teal);
   --color-gray1: var(--srcery-palette-gray1);
   --color-gray2: var(--srcery-palette-gray2);
   --color-gray3: var(--srcery-palette-gray3);
