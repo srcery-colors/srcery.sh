@@ -15,7 +15,7 @@ const { activePage, compact = Boolean(activePage) } = Astro.props;
   {compact ? (
     <a
       href="/"
-      class="mb-4 flex items-center justify-center gap-4 border-b border-gray2 pb-4"
+      class="mb-4 flex items-center gap-4 border-b border-gray2 pb-4"
     >
       <Glyph class="h-14 w-14 shrink-0" />
       <h1 class="text-4xl uppercase">Srcery</h1>
@@ -47,7 +47,12 @@ const { activePage, compact = Boolean(activePage) } = Astro.props;
       </div>
     </a>
   )}
-  <nav class="flex justify-around sm:max-w-full sm:justify-between">
+  <nav
+    class:list={[
+      "flex",
+      compact ? "gap-4" : "justify-around sm:max-w-full sm:justify-between",
+    ]}
+  >
     <a
       href="/themes/"
       aria-current={activePage === "themes" ? "page" : undefined}
