@@ -7,7 +7,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout
-  title="Srcery Theme - Page not found"
+  title="Page Not Found | Srcery"
   description="The requested page could not be found."
 >
   <Octocat />
@@ -16,7 +16,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       class="flex w-full max-w-[448px] min-w-0 flex-col items-center sm:max-w-[780px]"
     >
       <Header compact />
-      <main id="main-content" class="flex w-full flex-col gap-4">
+      <main id="main-content" tabindex="-1" class="flex w-full flex-col gap-4">
         <Headline title="404 - Page not found" id="not-found" />
         <p class="text-white">
           The page you are looking for doesn't exist. Return to the

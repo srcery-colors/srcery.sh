@@ -69,7 +69,7 @@ const languages = [
       class="flex w-full max-w-[448px] min-w-0 flex-col items-center sm:max-w-[780px]"
     >
       <Header />
-      <main id="main-content" class="flex w-full flex-col gap-10">
+      <main id="main-content" tabindex="-1" class="flex w-full flex-col gap-10">
         <div>
           <p class="mb-4">
             Srcery is a dark syntax highlighting color scheme with clearly
@@ -131,7 +131,7 @@ const languages = [
           >
             {languages.map((lang, i) => <pre
               id={`preview-${lang.id}`}
-              class={`flex p-4${i !== 0 ? " hidden" : ""}`}
+              class={`flex bg-black p-4 text-bright-white forced-color-adjust-none${i !== 0 ? " hidden" : ""}`}
               role="tabpanel"
               tabindex="0"
               aria-labelledby={`tab-${lang.id}`}

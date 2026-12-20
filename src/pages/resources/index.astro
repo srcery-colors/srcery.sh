@@ -43,7 +43,7 @@ try {
 ---
 
 <BaseLayout
-  title="Srcery Theme - Various resources"
+  title="Resources | Srcery"
   description="Look up various Srcery resources, here lives everything that is not a theme"
 >
   <Octocat />
@@ -52,7 +52,7 @@ try {
       class="flex w-full max-w-[448px] min-w-0 flex-col items-center sm:max-w-[780px]"
     >
       <Header activePage="resources" />
-      <main id="main-content" class="flex w-full flex-col gap-10">
+      <main id="main-content" tabindex="-1" class="flex w-full flex-col gap-10">
         <div class="flex flex-col gap-4">
           <Headline title="Resources" />
           <p class="text-white">
@@ -123,7 +123,7 @@ try {
             >
               <span
                 aria-hidden="true"
-                class="h-6 w-6 shrink-0 border border-gray4"
+                class="h-6 w-6 shrink-0 border border-gray4 forced-color-adjust-none"
                 style={`background-color: ${color.hex}`}
               />
               <span class="min-w-0 text-xs">
@@ -151,7 +151,7 @@ try {
               >
                 <span
                   aria-hidden="true"
-                  class="h-6 w-6 shrink-0 border border-gray4"
+                  class="h-6 w-6 shrink-0 border border-gray4 forced-color-adjust-none"
                   style={`background-color: ${color.hex}`}
                 />
                 <span class="min-w-0 text-xs">
@@ -166,11 +166,15 @@ try {
             </div>
           </details>
           <div class="flex flex-col gap-2">
-            <div class="flex items-center justify-between gap-2 bg-gray1 p-2">
-              <pre class="min-w-0 flex-1 overflow-x-auto"><Code
-                language="bash"
-                code={npmInstallCode}
-              /></pre>
+            <div
+              class="flex items-center justify-between gap-2 border border-gray2 bg-black p-2"
+            >
+              <pre
+                tabindex="0"
+                role="region"
+                aria-label="npm install command"
+                class="min-w-0 flex-1 overflow-x-auto"
+              ><Code language="bash" code={npmInstallCode} /></pre>
               <button
                 type="button"
                 data-copy={npmInstallCode}
@@ -181,11 +185,15 @@ try {
               </button>
             </div>
 
-            <div class="flex items-center justify-between gap-2 bg-gray1 p-2">
-              <pre class="min-w-0 flex-1 overflow-x-auto"><Code
-                language="bash"
-                code={gitCloneCode}
-              /></pre>
+            <div
+              class="flex items-center justify-between gap-2 border border-gray2 bg-black p-2"
+            >
+              <pre
+                tabindex="0"
+                role="region"
+                aria-label="git clone command"
+                class="min-w-0 flex-1 overflow-x-auto"
+              ><Code language="bash" code={gitCloneCode} /></pre>
               <button
                 type="button"
                 data-copy={gitCloneCode}
@@ -205,11 +213,15 @@ try {
             <code class="inline-code">json</code> palette in
             <code class="inline-code">bash</code>:
           </p>
-          <div class="flex items-center justify-between gap-2 bg-gray1 p-2">
-            <pre class="min-w-0 flex-1 overflow-x-auto"><Code
-              language="bash"
-              code={jqCode}
-            /></pre>
+          <div
+            class="flex items-center justify-between gap-2 border border-gray2 bg-black p-2"
+          >
+            <pre
+              tabindex="0"
+              role="region"
+              aria-label="jq example"
+              class="min-w-0 flex-1 overflow-x-auto"
+            ><Code language="bash" code={jqCode} /></pre>
             <button
               type="button"
               data-copy={jqCode}
@@ -225,11 +237,15 @@ try {
             in javascript like this:
           </p>
 
-          <div class="flex items-start justify-between gap-2 bg-gray1 p-2">
-            <pre class="min-w-0 flex-1 overflow-x-auto"><Code
-              language="js"
-              code={jsImportCode}
-            /></pre>
+          <div
+            class="flex items-start justify-between gap-2 border border-gray2 bg-black p-2"
+          >
+            <pre
+              tabindex="0"
+              role="region"
+              aria-label="JavaScript import example"
+              class="min-w-0 flex-1 overflow-x-auto"
+            ><Code language="js" code={jsImportCode} /></pre>
             <button
               type="button"
               data-copy={jsImportCode}
@@ -245,11 +261,15 @@ try {
             CSS files.
           </p>
 
-          <div class="flex items-start justify-between gap-2 bg-gray1 p-2">
-            <pre class="min-w-0 flex-1 overflow-x-auto"><Code
-              language="css"
-              code={cssImportCode}
-            /></pre>
+          <div
+            class="flex items-start justify-between gap-2 border border-gray2 bg-black p-2"
+          >
+            <pre
+              tabindex="0"
+              role="region"
+              aria-label="CSS import example"
+              class="min-w-0 flex-1 overflow-x-auto"
+            ><Code language="css" code={cssImportCode} /></pre>
             <button
               type="button"
               data-copy={cssImportCode}
@@ -381,11 +401,14 @@ try {
         await navigator.clipboard.writeText(value);
         const label = btn.querySelector<HTMLElement>("[data-copy-label]");
         if (label) {
-          const orig = label.textContent;
+          label.dataset.orig ??= label.textContent ?? "";
+          clearTimeout(Number(label.dataset.timer));
           label.textContent = "Copied!";
-          setTimeout(() => {
-            label.textContent = orig;
-          }, 1200);
+          label.dataset.timer = String(
+            setTimeout(() => {
+              label.textContent = label.dataset.orig ?? "";
+            }, 1200),
+          );
         }
       } catch {}
     });

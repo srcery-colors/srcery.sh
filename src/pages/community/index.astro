@@ -17,7 +17,7 @@ const contributors = github.contributors.toSorted(
 ---
 
 <BaseLayout
-  title="Srcery Theme - Community activities and communications"
+  title="Community | Srcery"
   description="Engage with the Srcery community, meet us on Discord or contribute!"
 >
   <Octocat />
@@ -26,7 +26,7 @@ const contributors = github.contributors.toSorted(
       class="flex w-full max-w-[448px] min-w-0 flex-col items-center sm:max-w-[780px]"
     >
       <Header activePage="community" />
-      <main id="main-content" class="flex w-full flex-col gap-10">
+      <main id="main-content" tabindex="-1" class="flex w-full flex-col gap-10">
         <div class="flex flex-col gap-4">
           <Headline title="Discord">
             <span
@@ -131,8 +131,12 @@ const contributors = github.contributors.toSorted(
     .then((r) => r.json())
     .then((data) => {
       const el = document.getElementById("discord-online");
-      if (el && data.presence_count != null) {
-        el.innerHTML = `<span class="text-green-400">&#9679;</span> ${data.presence_count} online`;
+      if (el && typeof data.presence_count === "number") {
+        const dot = document.createElement("span");
+        dot.className = "text-green-400";
+        dot.setAttribute("aria-hidden", "true");
+        dot.textContent = "●";
+        el.replaceChildren(dot, ` ${data.presence_count} online`);
       }
     })
     .catch(() => {});

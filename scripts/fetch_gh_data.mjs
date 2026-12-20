@@ -36,10 +36,16 @@ async function fetchContributors() {
     )
   ).flat();
 
-  return contributors.filter(
-    (user, index) =>
-      contributors.findIndex(({ login }) => login === user.login) === index,
-  );
+  const byLogin = new Map();
+  for (const user of contributors) {
+    const existing = byLogin.get(user.login);
+    if (existing) {
+      existing.contributions += user.contributions;
+    } else {
+      byLogin.set(user.login, { ...user });
+    }
+  }
+  return [...byLogin.values()];
 }
 
 /** Fetch all public organization members. */

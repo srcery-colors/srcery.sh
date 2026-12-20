@@ -3,8 +3,8 @@
 
 @theme {
   --font-iosevka:
-    Iosevka Custom Web, ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    Iosevka Custom Web, ui-monospace, monospace, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 
   --color-black: var(--srcery-palette-black);
   --color-red: var(--srcery-palette-red);
@@ -22,9 +22,9 @@
   --color-bright-magenta: var(--srcery-palette-bright-magenta);
   --color-bright-cyan: var(--srcery-palette-bright-cyan);
   --color-bright-white: var(--srcery-palette-bright-white);
-  --color-orange: var(--srcery-palette-secondary-orange);
-  --color-bright-orange: var(--srcery-palette-secondary-bright-orange);
-  --color-teal: var(--srcery-palette-secondary-teal);
+  --color-orange: var(--srcery-palette-orange);
+  --color-bright-orange: var(--srcery-palette-bright-orange);
+  --color-teal: var(--srcery-palette-teal);
   --color-gray1: var(--srcery-palette-gray1);
   --color-gray2: var(--srcery-palette-gray2);
   --color-gray3: var(--srcery-palette-gray3);
@@ -49,6 +49,14 @@
   color utility to any element that depends on these defaults.
 */
 @layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    font-size-adjust: from-font;
+  }
+
   *,
   ::after,
   ::before,
