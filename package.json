@@ -42,7 +42,7 @@
     "@fortawesome/fontawesome-free": "7.3.1",
     "@srcery-colors/srcery-palette": "2.1.1",
     "@tailwindcss/vite": "4.3.5",
-    "astro": "7.5.2",
+    "astro": "7.5.3",
     "devicon": "2.18.0",
     "highlight.js": "11.13.0",
     "octokit": "5.0.7",
