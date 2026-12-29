@@ -2,3 +2,5 @@
 allowBuilds:
   esbuild: false
   sharp: false
+minimumReleaseAgeExclude:
+  - "@srcery-colors/srcery-palette" # our own package; a maintainer approves each release
