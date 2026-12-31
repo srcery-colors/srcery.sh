@@ -18,6 +18,7 @@ jobs:
   build:
     name: Compile Source Files
     runs-on: ubuntu-slim
+    timeout-minutes: 15
 
     permissions:
       contents: read
@@ -39,6 +40,7 @@ jobs:
   deploy:
     name: Deploy Dist Files
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     needs: build
 
